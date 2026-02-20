@@ -1,0 +1,12 @@
+###
+GET http://localhost:8081/api/v1/orders/31
+
+###
+GET http://localhost:8081/api/v1/orders/user/1
+
+
+###
+GET http://localhost:8080/api/v1/persons/1
+
+###
+GET http://localhost:8080/api/v1/persons/1/order
