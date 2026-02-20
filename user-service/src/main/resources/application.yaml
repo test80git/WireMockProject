@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: user-service
+
+order-service:
+#  url: http://order-service:8081/api/v1/orders  # ? Docker ????? ?????????? ? order-service
+  url: http://localhost:8081/api/v1/orders
