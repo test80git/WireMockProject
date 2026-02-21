@@ -44,14 +44,14 @@ public class UserController {
         try {
             userDto = usersRepository.get(id.intValue() - 1);
             if (userDto == null) {
-                throw new ResourceNotFoundException("Пользователь не найден");
+                throw new ResourceNotFoundException("Пользователь не найден. Заказ не ищем");
             }
             List<OrderDto> orders = orderServiceClient.getOrdersByUser(id);
             userDto.setOrders(orders);
             // Формируем ответ
         } catch (IndexOutOfBoundsException e) {
             log.error("Не найден пользователь по идентификатору {} - {}", id, e.getMessage());
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Пользователь с id " + id + " не найден. Заказ не ищем!");
         }
         return ResponseEntity.ok(userDto);
     }
@@ -69,7 +69,7 @@ public class UserController {
             // Формируем ответ
         } catch (IndexOutOfBoundsException e) {
             log.error("Не найден пользователь по идентификатору {} - {}", id, e.getMessage());
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Пользователь с id " + id + " не найден");
         }
         return ResponseEntity.ok(userDto);
     }
