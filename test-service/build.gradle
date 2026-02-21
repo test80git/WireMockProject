@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.kuz'
+version = '0.0.1-SNAPSHOT'
+description = 'test-service'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // RestAssured
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'io.rest-assured:json-path:5.5.0'
+    testImplementation 'io.rest-assured:xml-path:5.5.0'
+
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Hamcrest для матчеров
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+
+    // Jackson для JSON (если нужно)
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.17.0'
+
+    // Lombok (опционально)
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    testCompileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
