@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "name": "Тестовый пользователь",
+  "email": "test@example.com",
+  "orders": [
+    {
+      "id": 101,
+      "product": "WireMock Guide",
+      "price": 1500
+    }
+  ]
+}

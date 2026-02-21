@@ -42,7 +42,7 @@ DELETE http://localhost:8081/api/v1/orders/9
 GET http://localhost:8080/api/v1/persons/1
 
 ###
-GET http://localhost:8080/api/v1/persons/1/order
+GET http://localhost:8080/api/v1/persons/2/order
 
 ###
 POST http://localhost:8080/api/v1/persons
@@ -52,3 +52,24 @@ Content-Type: application/json
   "name": "Anna",
   "email": "anna1234@ya.ru"
 }
+
+
+# WireMock настройка
+
+###
+GET http://localhost:8090/admin/wiremock/status
+
+###
+POST http://localhost:8090/admin/wiremock/stub
+Content-Type: application/json
+
+[
+  {
+    "id": 2,
+    "userId": 2,
+    "productName": "Wiremock Stub 2",
+    "quantity": 25,
+    "price": 25000,
+    "status": "NEW"
+  }
+]

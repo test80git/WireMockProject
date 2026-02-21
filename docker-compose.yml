@@ -28,6 +28,22 @@ services:
     networks:
       - microservices-network
 
+  wiremock-service:
+    build:
+      context: ./wiremock-service
+      dockerfile: Dockerfile
+    container_name: wiremock-service
+    ports:
+      - "8090:8090"  # API управления
+      - "8081:8081"  # перехват запросов к order-service
+    volumes:
+      - ./wiremock/mappings:/home/wiremock/mappings  # ← маппинг папок!
+      - ./wiremock/__files:/home/wiremock/__files
+    networks:
+      - microservices-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
 networks:
   microservices-network:
     driver: bridge

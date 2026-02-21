@@ -1,0 +1,6 @@
+server:
+  port: 8090  # порт для управления WireMock (не путать с 8081)
+
+spring:
+  application:
+    name: wiremock-service
