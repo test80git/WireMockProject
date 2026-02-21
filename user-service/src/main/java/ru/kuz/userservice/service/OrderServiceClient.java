@@ -14,14 +14,6 @@ public class OrderServiceClient {
 
     private final WebClient orderServiceWebClient;
 
-    public OrderDto getOrder(Long orderId) {
-        return orderServiceWebClient.get()
-                .uri("/" + orderId)
-                .retrieve()
-                .bodyToMono(OrderDto.class)
-                .block();
-    }
-
     public List<OrderDto> getOrdersByUser(Long userId) {
         return orderServiceWebClient.get()
                 .uri("/user/" + userId)

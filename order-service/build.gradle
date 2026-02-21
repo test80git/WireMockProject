@@ -22,6 +22,7 @@ configurations {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation project(":common")
+//    implementation 'com.fasterxml.jackson.core:jackson-databind:3.0.4'
 
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
