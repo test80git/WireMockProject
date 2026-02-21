@@ -21,6 +21,8 @@ dependencies {
     testImplementation 'io.rest-assured:rest-assured:5.5.0'
     testImplementation 'io.rest-assured:json-path:5.5.0'
     testImplementation 'io.rest-assured:xml-path:5.5.0'
+    // WireMock
+    testImplementation 'org.wiremock:wiremock:3.13.2'
 
     // JUnit 5
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
@@ -44,4 +46,10 @@ test {
     testLogging {
         events "passed", "skipped", "failed"
     }
+
+//     Запуск с WireMock (по умолчанию)
+//    gradle test
+//    Запуск без WireMock (на реальный order-service)
+//    gradle test -Duse.wiremock=false
+    systemProperty "use.wiremock", System.getProperty("use.wiremock", "true")
 }

@@ -1,21 +1,32 @@
 package ru.kuz.testservice;
 
-
-import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import ru.kuz.testservice.util.WireMockUtil;
 
-import static io.restassured.RestAssured.*;
-import static org.hamcrest.Matchers.*;
+import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.when;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.emptyString;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.greaterThan;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.notNullValue;
 
 public class UserServiceTest {
 
+
     @BeforeAll
     static void setup() {
-        // Базовый URL тестируемого сервиса
-        RestAssured.baseURI = "http://localhost:8080";
-        RestAssured.basePath = "/api/v1/persons";
+        WireMockUtil.wireMockUtil();
+    }
+
+    @AfterAll
+    static void tearDown() {
+        WireMockUtil.tearDown();
     }
 
     @Test
